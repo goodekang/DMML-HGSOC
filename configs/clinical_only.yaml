@@ -1,0 +1,13 @@
+run_name: clinical_logit
+seed: 42
+model:
+  name: logistic_regression
+  C: 1.0
+  max_iter: 500
+features:
+  - age
+  - figo_iv
+  - suboptimal_debulking
+  - log_ca125
+  - brca_mut
+  - ecog

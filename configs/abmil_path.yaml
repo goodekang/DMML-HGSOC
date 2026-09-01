@@ -1,0 +1,37 @@
+run_name: abmil_path_seed42
+seed: 42
+device: auto
+
+data:
+  manifest: data/manifests/cohort_a_patients.csv
+  split: data/splits/cohort_a_split.csv
+  cv: data/splits/cohort_a_cv5.csv
+  pathology_dir: data/features/pathology
+  radiomics_dir: data/features/radiomics
+  clinical_dir: data/features/clinical
+  max_tiles: 256
+
+model:
+  name: abmil
+  d_model: 256
+  path_dim: 1024
+  attn_dim: 256
+  dropout: 0.15
+  n_surv_bins: 12
+
+train:
+  epochs_pretrain_path: 0
+  epochs_joint: 20
+  epochs: 20
+  batch_size: 8
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  patience: 5
+  surv_loss_weight: 0.5
+  oversample_minority: true
+  val_fold: 0
+  warmup_epochs: 2
+  grad_clip: 1.0
+  amp: true
+  tile_dropout: 0.15
+  num_workers: 0

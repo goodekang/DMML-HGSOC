@@ -1,0 +1,15 @@
+run_name: radiomics_xgb_nested
+seed: 42
+data:
+  radiomics_csv: data/features/radiomics/tcia_overlap_radiomics.csv
+  n_patients: 42
+  n_features_raw: 851
+  n_candidates: 182
+  n_selected: 18
+model:
+  name: xgboost
+  n_estimators: 200
+  max_depth: 3
+  learning_rate: 0.05
+eval:
+  nested_folds: 5

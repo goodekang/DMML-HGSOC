@@ -1,0 +1,15 @@
+# Training-set 5-fold CV grid (hyperparameter selection; not test-set tuning)
+run_name: ablation_heads_layers
+seeds: [11, 22, 33, 44, 55]
+grid:
+  n_heads: [4, 8, 16]
+  n_layers: [1, 2, 3]
+  lr: [1.0e-3, 1.0e-4, 5.0e-5]
+  n_radiomics: [10, 18, 25]
+  dropout: [0.05, 0.15, 0.30]
+selected:
+  n_heads: 8
+  n_layers: 2
+  lr: 1.0e-4
+  n_radiomics: 18
+  dropout: 0.15
